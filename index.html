@@ -217,8 +217,10 @@ function initPhoto(){const f=$('#pf');if(!f)return;f.onchange=()=>{const file=f.
 function blob(){const b=atob(R),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'application/pdf'})}
 function initResume(){
  const url='./resume.pdf';
- $('#fr').src=url;
- $('#dl').onclick=()=>{
+ const frame=$('#fr');
+ const button=$('#dl');
+ if(frame) frame.src=url;
+ if(button) button.onclick=()=>{
    const a=document.createElement('a');
    a.href=url;
    a.download='Kabilan_K_GET_Resume.pdf';
@@ -228,18 +230,7 @@ function initResume(){
    $('#dlnote').textContent='Your resume download should start.';
  };
 }
- const url='./resume.pdf';
- $('#fr').src=url;
- $('#dl').onclick=()=>{
-   const a=document.createElement('a');
-   a.href=url;
-   a.download='Kabilan_K_GET_Resume.pdf';
-   document.body.appendChild(a);
-   a.click();
-   a.remove();
-   $('#dlnote').textContent='Your resume download should start.';
- };
-}
+
 function initForm(){$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),m=$('#e').value.trim(),g=$('#m').value.trim();
  const en=n.length<2?'Enter your name.':'',ee=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Enter a valid email address.',em=g.length<10?'Write a message of at least 10 characters.':'';
  $('#en').textContent=en;$('#ee').textContent=ee;$('#em').textContent=em;if(en||ee||em)return;
